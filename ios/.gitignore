@@ -1,0 +1,11 @@
+# Local RevenueCat config (see Config/Demo.xcconfig.example)
+Config/Demo.xcconfig
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+.swiftpm/
+.build/
