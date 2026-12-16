@@ -76,7 +76,7 @@ final class DemoStore {
     private func logIn(_ id: String) async {
         do {
             let (info, _) = try await Purchases.shared.logIn(id)
-            guard id == appUserID else { return }
+            appUserID = id
             apply(info)
         } catch {
             show(.failure, "Couldn't log in to RevenueCat: \(error.localizedDescription)")
@@ -145,7 +145,6 @@ final class DemoStore {
         pollTask?.cancel()
         checkout = nil
         let newID = identity.reset()
-        appUserID = newID
         proEntitlement = nil
         hasCustomerInfo = false
         offering = nil
