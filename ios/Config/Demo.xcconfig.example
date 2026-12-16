@@ -1,0 +1,14 @@
+// Copy to Config/Demo.xcconfig (git-ignored) and fill in. Base.xcconfig includes it.
+// Public SDK keys only: never put a secret key (sk_...) here.
+
+// RevenueCat > Project settings > API keys > Test Store public key (starts with test_).
+RC_API_KEY = test_your_test_store_public_key
+
+// Optional. RevenueCat > Funnels > Purchase Links > Share URL > Sandbox, without the App User ID.
+// xcconfig reads // as a comment, so write https:/$()/ instead of https://
+RC_WEB_PURCHASE_LINK_URL = https:/$()/pay.rev.cat/your_sandbox_link_token
+
+// Optional overrides of the defaults in Base.xcconfig.
+// RC_ENTITLEMENT_ID = pro
+// RC_OFFERING_ID = default
+// RC_REDEMPTION_URL_SCHEME = rc-28cdc9c443

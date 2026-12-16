@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>RevenueCat Redemption Links</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(RC_REDEMPTION_URL_SCHEME)</string>
+			</array>
+		</dict>
+	</array>
+	<key>RCAPIKey</key>
+	<string>$(RC_API_KEY)</string>
+	<key>RCEntitlementID</key>
+	<string>$(RC_ENTITLEMENT_ID)</string>
+	<key>RCOfferingID</key>
+	<string>$(RC_OFFERING_ID)</string>
+	<key>RCRedemptionURLScheme</key>
+	<string>$(RC_REDEMPTION_URL_SCHEME)</string>
+	<key>RCWebPurchaseLinkURL</key>
+	<string>$(RC_WEB_PURCHASE_LINK_URL)</string>
+</dict>
+</plist>

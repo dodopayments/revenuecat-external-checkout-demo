@@ -1,0 +1,20 @@
+// Committed defaults for the app target. Never put a secret key (sk_...) in any xcconfig.
+//
+// Local values live in Demo.xcconfig, which is git-ignored:
+//   cp Config/Demo.xcconfig.example Config/Demo.xcconfig
+// It is an optional include, so a fresh clone still builds and the app explains what is missing.
+
+// Public RevenueCat SDK key of the Test Store app (test_...). Set it in Demo.xcconfig.
+RC_API_KEY =
+
+// Sandbox Web Purchase Link. Only used when the SDK returns no webCheckoutUrl for the offering.
+RC_WEB_PURCHASE_LINK_URL =
+
+// Entitlement that unlocks the app, and the offering used when no current offering is set.
+RC_ENTITLEMENT_ID = pro
+RC_OFFERING_ID = default
+
+// Custom URL scheme of the RevenueCat External app, used by Redemption Links.
+RC_REDEMPTION_URL_SCHEME = rc-28cdc9c443
+
+#include? "Demo.xcconfig"
