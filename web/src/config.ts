@@ -51,6 +51,12 @@ export function readConfig(env: RawEnv): ConfigResult {
       name: "VITE_RC_EXTERNAL_API_KEY",
       reason: "this is a secret key; use the public key of the External app instead",
     });
+  } else if (!rcApiKey.startsWith("ext_")) {
+    // The SDK only takes the External Checkout path for ext_ keys; other keys (e.g. rcb_) skip Dodo.
+    problems.push({
+      name: "VITE_RC_EXTERNAL_API_KEY",
+      reason: "must be the public key of a RevenueCat External app (starts with ext_)",
+    });
   }
 
   if (checkoutUrl === "") {

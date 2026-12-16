@@ -15,6 +15,12 @@ describe("readConfig", () => {
     if (!r.ok) expect(r.problems).toHaveLength(2);
   });
 
+  it("requires an External (ext_) key, so a Web Billing key cannot skip Dodo", () => {
+    const r = readConfig({ VITE_RC_EXTERNAL_API_KEY: "rcb_abc", VITE_DODO_CHECKOUT_URL: "https://x.example/c" });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.problems.map((p) => p.name)).toEqual(["VITE_RC_EXTERNAL_API_KEY"]);
+  });
+
   it("accepts https and localhost, defaults the entitlement to pro", () => {
     for (const url of ["https://integrations.dodopayments.tech/revenuecat/checkout/x", "http://localhost:8787/c"]) {
       const r = readConfig({ VITE_RC_EXTERNAL_API_KEY: "ext_abc", VITE_DODO_CHECKOUT_URL: url });

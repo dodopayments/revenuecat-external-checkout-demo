@@ -25,11 +25,24 @@ function store(id: string): void {
 
 export function getOrCreateAppUserId(): string {
   const existing = readStored();
-  if (existing !== null && existing.trim() !== "") return existing;
+  if (existing !== null && isUsableStoredId(existing)) return existing;
   const id = Purchases.generateRevenueCatAnonymousAppUserId();
   store(id);
   return id;
 }
+
+/** Values Purchases.configure rejects as app user IDs (SDK 1.83.0, compared case-insensitively). */
+const RESERVED_USER_IDS = new Set([
+  "no_user",
+  "null",
+  "none",
+  "nil",
+  "(null)",
+  "nan",
+  "unknown",
+  "undefined",
+  "unidentified",
+]);
 
 /** Returns an error message, or null when the ID is usable. */
 export function validateOwnUserId(raw: string): string | null {
@@ -37,7 +50,14 @@ export function validateOwnUserId(raw: string): string | null {
   if (id === "") return "Enter a user ID.";
   if (id.length > MAX_USER_ID_LENGTH) return `Keep it under ${MAX_USER_ID_LENGTH} characters.`;
   if (id.startsWith("$RCAnonymousID:")) return "That prefix is reserved for anonymous IDs.";
+  if (id.includes("/")) return "User IDs cannot contain “/”.";
+  if (RESERVED_USER_IDS.has(id.toLowerCase())) return "That value is reserved by RevenueCat.";
   return null;
+}
+
+/** A stored ID that the SDK would reject is replaced with a fresh anonymous one. */
+function isUsableStoredId(id: string): boolean {
+  return id.startsWith("$RCAnonymousID:") || validateOwnUserId(id) === null;
 }
 
 export function setOwnAppUserId(raw: string): string {
