@@ -1,0 +1,3 @@
+# Serve the SPA for /return. Pages rejects "/* /index.html 200" as an infinite loop,
+# and "/return /index.html 200" gets 308'd to "/" by pretty URLs (dropping the path).
+/return / 200
