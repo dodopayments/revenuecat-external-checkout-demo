@@ -90,7 +90,7 @@ CI runs build and unit tests on every PR. The **E2E (deployed demo)** workflow r
 
 ## Deploy
 
-Cloudflare Pages serves `web/dist`. `web/public/_redirects` sends every path to `index.html`, so `/return` works.
+Cloudflare Pages serves `web/dist`. `web/public/_redirects` rewrites `/return` to the app (`/return / 200`), keeping the query string. Unknown paths already fall back to `index.html` on Pages.
 
 ```bash
 cd web
