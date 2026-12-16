@@ -1,0 +1,33 @@
+{
+  "name": "revenuecat-external-checkout-demo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Web SDK demo for RevenueCat External Checkouts with a Dodo Payments hosted checkout",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name revenuecat-external-checkout-demo --branch main"
+  },
+  "dependencies": {
+    "@revenuecat/purchases-js": "1.83.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
