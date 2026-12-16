@@ -41,7 +41,7 @@ final class DemoStore {
         #if DEBUG
         Purchases.logLevel = .debug
         #endif
-        Purchases.configure(withAPIKey: config.apiKey)
+        Purchases.configure(withAPIKey: config.apiKey, appUserID: appUserID)
     }
 
     // MARK: - Lifecycle
@@ -57,7 +57,10 @@ final class DemoStore {
 
     private func bootstrap() async {
         listenForCustomerInfo()
-        await logIn(appUserID)
+        let loginSucceeded = await logIn(appUserID)
+        if !loginSucceeded {
+            bootstrapTask = nil
+        }
         await loadOffering()
     }
 
@@ -73,13 +76,15 @@ final class DemoStore {
         }
     }
 
-    private func logIn(_ id: String) async {
+    private func logIn(_ id: String) async -> Bool {
         do {
             let (info, _) = try await Purchases.shared.logIn(id)
             appUserID = id
             apply(info)
+            return true
         } catch {
             show(.failure, "Couldn't log in to RevenueCat: \(error.localizedDescription)")
+            return false
         }
     }
 
@@ -148,9 +153,11 @@ final class DemoStore {
         proEntitlement = nil
         hasCustomerInfo = false
         offering = nil
-        await logIn(newID)
+        let loginSucceeded = await logIn(newID)
+        if loginSucceeded {
+            show(.info, "New customer: \(newID)")
+        }
         await loadOffering()
-        show(.info, "New customer: \(newID)")
     }
 
     // MARK: - Web checkout
